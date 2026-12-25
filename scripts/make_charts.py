@@ -1,4 +1,3 @@
-"""Draw images/forces.png from results/forces.csv:  python scripts/make_charts.py"""
 import csv
 import glob
 from pathlib import Path

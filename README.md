@@ -25,6 +25,10 @@ Behind three elements, the air no longer follows the wing everywhere. A slow, sw
 
 ## The set-up
 
+![CAD models of the wing with one, two and three elements](images/cad.png)
+
+*The three wings as CAD solids. The calculation covers half a wing and mirrors it at the open end.*
+
 | | |
 |---|---|
 | Wing | half a wing, 0.5 m long, with an endplate; main element 250 mm deep, flaps of 120 mm at 14° and 90 mm at 28° |
@@ -38,13 +42,17 @@ You need OpenFOAM v1912 (`sudo apt install openfoam` on Ubuntu) and Python.
 
 ```bash
 pip install -r requirements.txt
-./run/run_wing.sh 2 coarse        # quick test of the installation
-NP=4 ./run/run_wing.sh 2 fine     # the calculation of the report, with two elements on four cores
-python -m pytest -q               # checks of the geometry and the results, without OpenFOAM
+./run/run_wing.sh 2 coarse
+NP=4 ./run/run_wing.sh 2 fine
+python -m pytest -q
 ```
+
+`2` is the number of elements. `coarse` only tests the installation, `fine` is the calculation of the report, here on four cores. The last line checks geometry and results without OpenFOAM.
 
 | Path | Content |
 |---|---|
+| `cad/` | The three wings as STEP files in millimetres, for SolidWorks or Fluent |
+| `scripts/export_step.py` | Writes these STEP files |
 | `scripts/make_mesh.py` | Wing geometry and mesh |
 | `case/`, `scripts/boundary_conditions.py` | OpenFOAM settings and boundary conditions |
 | `scripts/forces.py`, `scripts/compare.py` | Forces from the pressure on the wing, and the comparison with the report |

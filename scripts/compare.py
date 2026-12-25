@@ -1,11 +1,10 @@
-"""Compare finished runs with the values of the report:  python scripts/compare.py runs/fine1 [runs/fine2 ...]"""
 import csv
 import json
 import sys
 from pathlib import Path
 
 TABLE = Path(__file__).resolve().parent.parent / "results" / "forces.csv"
-LIMIT = 5.0                                          # percent. The mesh depends on the version of gmsh.
+LIMIT = 5.0
 
 
 def main(runs):

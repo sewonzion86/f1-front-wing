@@ -1,5 +1,5 @@
-"""Checks without OpenFOAM: the mesh generator closes the domain, and the table of forces is consistent."""
 import csv
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -9,12 +9,11 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 ROWS = list(csv.DictReader(open(ROOT / "results" / "forces.csv")))
-DOMAIN = 2.8 * 0.9 * 0.8                              # m3
+DOMAIN = 2.8 * 0.9 * 0.8
 
 
 @pytest.fixture(scope="module", params=[1, 2, 3])
 def mesh(request, tmp_path_factory):
-    """A very coarse mesh, read back from the gmsh file: nodes, triangles per patch and tetrahedra."""
     out = tmp_path_factory.mktemp("mesh") / "wing.msh"
     subprocess.run([sys.executable, ROOT / "scripts" / "make_mesh.py", str(request.param), str(out), "0.03"], check=True, capture_output=True)
     lines = out.read_text().splitlines()
@@ -38,7 +37,6 @@ def test_all_patches_exist(mesh):
 
 
 def test_cells_fill_the_domain_around_the_wing(mesh):
-    """Domain minus cells is the volume of the wing with its endplate, about 3 litres."""
     elements, nodes, _, tets = mesh
     a, b, c, d = (nodes[tets[:, i]] for i in range(4))
     cells = np.abs(np.einsum("ij,ij->i", b - a, np.cross(c - a, d - a))).sum() / 6
@@ -47,7 +45,6 @@ def test_cells_fill_the_domain_around_the_wing(mesh):
 
 
 def test_wing_clears_the_ground(mesh):
-    """The lowest point of the main element sits 62 mm above the ground, the endplate reaches down to 25 mm."""
     _, nodes, tris, _ = mesh
     p = nodes[np.unique(tris["wing"])]
     assert p[:, 1].min() == pytest.approx(0.025, abs=1e-6)
@@ -60,3 +57,13 @@ def test_table_is_consistent():
         assert float(r["downforce_N"]) / q == pytest.approx(float(r["CL"]), abs=0.01)
         assert float(r["pressure_drag_N"]) / q == pytest.approx(float(r["CD"]), abs=0.001)
         assert float(r["downforce_N"]) / float(r["pressure_drag_N"]) == pytest.approx(float(r["L_over_D"]), abs=0.15)
+
+
+@pytest.mark.parametrize("elements", [1, 2, 3])
+def test_cad_opens_at_true_size(elements):
+    text = next((ROOT / "cad").glob(f"front-wing-{elements}-*.step")).read_text()
+    assert "SI_UNIT(.MILLI.,.METRE.)" in text
+    number = r"\s*([-+0-9.E]+)\s*"
+    points = np.array(re.findall(rf"CARTESIAN_POINT\s*\('',\s*\({number},{number},{number}\)", text), float)
+    assert points[:, 2].max() == pytest.approx(506, abs=0.1)
+    assert np.ptp(points[:, 1]) == pytest.approx(170, abs=1)

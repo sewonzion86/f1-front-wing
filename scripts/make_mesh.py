@@ -1,9 +1,3 @@
-"""Wing, endplate and tetrahedral mesh with gmsh.
-
-    python scripts/make_mesh.py <elements 1|2|3> <output.msh> <smallest cell in m>
-
-Half a wing of 0.5 m with an endplate, over the ground at y = 0. All sections are upside-down NACA four-digit profiles.
-"""
 import sys, numpy as np, gmsh
 cfg=int(sys.argv[1]); out=sys.argv[2]; hmin=float(sys.argv[3]) if len(sys.argv)>3 else 0.006
 S=0.5; EP=0.006

@@ -1,4 +1,3 @@
-"""Set the patch types of the imported mesh and write the 0/ fields:  python scripts/boundary_conditions.py <case>"""
 import sys,re
 d=sys.argv[1]
 bp=f"{d}/constant/polyMesh/boundary"; s=open(bp).read()

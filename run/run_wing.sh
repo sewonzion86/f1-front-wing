@@ -1,7 +1,4 @@
 #!/bin/bash
-# One wing from geometry to forces:   ./run/run_wing.sh <1|2|3 elements> [fine|coarse]
-# fine:   4 mm cells, about one million tetrahedra, 250 iterations upwind, then second order up to iteration 800 (the report)
-# coarse: 6 mm cells and 30 iterations, only to test the installation
 set -e
 source "${FOAM_BASHRC:-/usr/share/openfoam/etc/bashrc}" > /dev/null 2>&1 || true
 ROOT="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"

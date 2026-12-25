@@ -1,5 +1,4 @@
 name: OpenFOAM v1912
-# Runs all three wings of the report from the geometry to the forces and compares them with results/forces.csv.
 on:
   push:
     paths: ["case/**", "scripts/make_mesh.py", "scripts/boundary_conditions.py", "scripts/forces.py", "run/**", ".github/workflows/openfoam.yml"]
