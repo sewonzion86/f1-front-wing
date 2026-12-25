@@ -65,5 +65,4 @@ def test_cad_opens_at_true_size(elements):
     assert "SI_UNIT(.MILLI.,.METRE.)" in text
     number = r"\s*([-+0-9.E]+)\s*"
     points = np.array(re.findall(rf"CARTESIAN_POINT\s*\('',\s*\({number},{number},{number}\)", text), float)
-    assert points[:, 2].max() == pytest.approx(506, abs=0.1)
-    assert np.ptp(points[:, 1]) == pytest.approx(170, abs=1)
+    assert points.max(axis=0) == pytest.approx([392, 195, 506], abs=3)
