@@ -1,0 +1,15 @@
+processor*/
+VTK/
+log.*
+*.log
+*.flag
+[1-9]*/
+0.[0-9]*/
+constant/polyMesh/
+runs/
+out/
+__pycache__/
+*.msh
+*.npz
+.pytest_cache/
+.DS_Store
