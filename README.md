@@ -29,7 +29,7 @@ Behind three elements, the air no longer follows the wing everywhere. A slow, sw
 |---|---|
 | Wing | half a wing, 0.5 m long, with an endplate; main element 250 mm deep, flaps of 120 mm at 14° and 90 mm at 28° |
 | Height above the road | 62 mm at the lowest point; the road moves with the air |
-| Mesh | 0.9 to 1.1 million tetrahedra from gmsh, 4 mm at the wing |
+| Mesh | 0.9 to 1.1 million tetrahedra from gmsh 4.15, 4 mm at the wing |
 | Solver | OpenFOAM v1912, `simpleFoam`, k-ω SST, 800 iterations |
 
 ## Run it
@@ -55,7 +55,7 @@ python -m pytest -q               # checks of the geometry and the results, with
 
 - A generic wing, not a copy of any team's design.
 - The forces come from pressure only, without friction. The mesh has no layers along the walls, and there was no mesh study.
-- The run with three elements settled least well, because part of its flow is separated.
+- The run with three elements settled least well, because part of its flow is separated. It is also sensitive to the mesh: with the mesh that gmsh 5.0 makes, the solution blew up after 40 iterations. That is why `requirements.txt` fixes the version.
 - There is no wind-tunnel data for this shape. Use the results to compare the three wings with each other.
 
 ---

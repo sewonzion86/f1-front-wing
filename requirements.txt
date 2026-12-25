@@ -2,5 +2,5 @@ numpy
 matplotlib
 scipy
 pyvista
-gmsh
+gmsh==4.15.2
 pytest
