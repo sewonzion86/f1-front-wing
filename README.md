@@ -15,6 +15,8 @@ A Formula 1 front wing flies upside down, a few centimetres above the road, and 
 
 The first flap triples the downforce. The second adds another 272 N, but it brings more than twice as much extra drag as the first one did. The wing with one element is the most efficient, and the wing with three pushes the car down almost five times harder.
 
+The three wings also run on GitHub, from the drawing to the forces, in 13 to 19 minutes each. They give 170.8, 551.0 and 823.2 N of downforce against 171, 551 and 823 N in the report, and the drag agrees within 0.5%.
+
 | Pressure around the wing | Pressure on the road under it |
 |---|---|
 | ![Pressure in the middle of the wing](images/pressure_mid_plane.jpg) | ![Pressure on the ground](images/pressure_on_the_ground.jpg) |
